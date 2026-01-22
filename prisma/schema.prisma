@@ -11,5 +11,26 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
+}
+
+model User{
+  id String @id @default(uuid())
+  name String 
+  password String @db.VarChar()
+  todo Todo[]
+  done Done[]
+}
+
+model Todo{
+  id String @id @default(uuid())
+  title String
+  userId String
+  user User @relation(fields: [userId], references: [id])
+}
+
+model Done{
+  id String @id @default(uuid())
+  title String
+  userId String
+  user User @relation(fields: [userId], references: [id])
 }
