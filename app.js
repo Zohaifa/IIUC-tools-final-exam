@@ -33,6 +33,25 @@ app.post('/auth/reg', async (req, res)=>{
     return res.json({status: success, data: newUser});
 })
 
+app.get("/auth/sign-in/:id", async (req, res) =>{
+    const idObj = z.object({
+        id: z.string()
+    })
+    const {success, data, error} = idObj.safeParse({id: req.params.id});
+    if(!success){
+        return res.json({status: "fail", message: error});
+    }
+    const user = await prisma.user.findUnique({
+        where:{
+            id: data.id
+        }
+    })
+    if(!user){
+        return res.json({status: "fail", message: "user not found"})
+    }
+    return res.json({status: 'success', data: user});
+})
+
 //todo
 
 //done
